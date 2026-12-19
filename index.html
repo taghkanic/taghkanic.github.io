@@ -17,7 +17,7 @@ footer{padding:16px 24px;text-transform:none;font-size:12px;font-weight:700;disp
 .live{min-height:0;border-right:0}.soon{font:800 30px/1.15 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:0}
 .two{grid-template-columns:1fr 1fr}
 @media(max-width:760px){
-iframe.bc{height:520px !important}
+iframe.bc:not(.bc1):not(.bc2){height:520px !important}iframe.bc2{height:252px !important}iframe.bc1{height:132px !important}
 body{padding:14px}
 .top{grid-template-columns:1fr 1fr}.top a{padding:13px 16px;border-bottom:2px solid #000}.top a:nth-child(2n){border-right:0}.top a:nth-child(n+3){border-bottom:0}.live{padding:16px}.soon{font-size:24px}
 h1{font-size:13.6vw;padding:16px 14px 10px;letter-spacing:-.045em}
@@ -36,7 +36,9 @@ footer{flex-direction:column;gap:2px;padding:14px 16px}
 <h1>Taghkanic</h1>
 <div class=grid>
 <div class="cell logo"><img src=assets/img/logo.png alt=""></div>
-<div class=cell id=listen><span class=lab>Listen</span><iframe class=bc style="border:0;width:100%;height:472px" src="https://bandcamp.com/EmbeddedPlayer/album=2206014091/size=large/bgcol=ffffff/linkcol=000000/artwork=small/transparent=true/" seamless><a href="https://taghkanic.bandcamp.com/album/almanac">Almanac by Taghkanic</a></iframe><p id=about style="margin-top:18px">Taghkanic is with <a href="http://jajajrjr.github.io/">Jaja Jr. jr. Records</a> and is in Brooklyn, NY.</p></div>
+<div class=cell id=listen><span class=lab>Listen</span><iframe class=bc style="border:0;width:100%;height:472px" src="https://bandcamp.com/EmbeddedPlayer/album=2206014091/size=large/bgcol=ffffff/linkcol=000000/artwork=small/transparent=true/" seamless><a href="https://taghkanic.bandcamp.com/album/almanac">Almanac by Taghkanic</a></iframe>
+<iframe class="bc bc2" style="border:0;width:100%;height:208px;margin-top:14px" src="https://bandcamp.com/EmbeddedPlayer/album=4119632411/size=large/bgcol=ffffff/linkcol=000000/artwork=small/transparent=true/" seamless><a href="https://taghkanic.bandcamp.com/album/wanted-fooling-myself">Wanted / Fooling Myself by Taghkanic</a></iframe>
+<iframe class="bc bc1" style="border:0;width:100%;height:120px;margin-top:14px" src="https://bandcamp.com/EmbeddedPlayer/track=4089223325/size=large/bgcol=ffffff/linkcol=000000/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://taghkanic.bandcamp.com/track/trying-to-try">Trying to Try by Taghkanic</a></iframe><p id=about style="margin-top:18px">Taghkanic is with <a href="http://jajajrjr.github.io/">Jaja Jr. jr. Records</a> and is in Brooklyn, NY.</p></div>
 <div class="cell img"><img src=assets/img/placeholder-big.jpg alt=""></div>
 </div>
 <div class="cell live" id=live><span class=lab>Live</span><p class=soon>Dates coming soon.</p></div>
