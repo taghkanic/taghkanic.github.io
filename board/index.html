@@ -1,0 +1,207 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Taghkanic · Board</title>
+<link rel=icon type=image/png sizes=32x32 href=/assets/img/favicon-32.png><link rel=apple-touch-icon href=/assets/img/apple-touch-icon.png>
+<meta name=robots content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(14px,4vw,64px);background:#fff;color:#000;font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
+a{color:#000}button,input,select,textarea{font:inherit;color:#000}
+.page{border:2px solid #000;max-width:1280px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #000;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.bar>*{padding:14px 20px}.bar a{text-decoration:none}.bar a:hover,.bar button:hover{background:#000;color:#fff}
+.bar button{background:none;border:0;border-left:2px solid #000;cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:900 clamp(40px,9vw,110px)/.85 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:0;padding:22px 20px 12px;border-bottom:2px solid #000}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding:14px 20px;border-bottom:2px solid #000;align-items:center}
+.tools label{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.tools select{border:2px solid #000;background:#fff;padding:6px 8px;border-radius:0}
+.btn{border:2px solid #000;background:#000;color:#fff;padding:8px 14px;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border-radius:0}
+.btn:hover{background:#fff;color:#000}.btn.ghost{background:#fff;color:#000}.btn.ghost:hover{background:#000;color:#fff}
+.tools .btn{margin-left:auto}
+.cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.col{border-right:2px solid #000;min-height:360px;padding:16px 16px 24px}.col:last-child{border-right:0}
+.col.over{background:#f0f0f0}
+.col h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px;display:flex;justify-content:space-between}
+.card{border:2px solid #000;padding:10px 12px;margin-bottom:10px;background:#fff;cursor:grab}
+.card:active{cursor:grabbing}.card.drag{opacity:.4}
+.card b{display:block;font-weight:800;line-height:1.2}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12px}
+.tag{border:1.5px solid #000;padding:1px 6px;text-transform:uppercase;font-weight:700;letter-spacing:.04em;font-size:11px}
+.tag.high{background:#000;color:#fff}.tag.low{border-style:dashed}
+.note{margin:6px 0 0;font-size:13px;color:#333;white-space:pre-wrap}
+.acts{display:flex;gap:6px;margin-top:8px}.acts button{border:1.5px solid #000;background:#fff;cursor:pointer;padding:2px 8px;font-size:12px;font-weight:700}.acts button:hover{background:#000;color:#fff}
+.empty{color:#777;font-size:13px}
+#login{max-width:420px;margin:0 auto;padding:28px 20px 36px}
+#login label,dialog label{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 4px}
+#login input,dialog input,dialog select,dialog textarea{width:100%;border:2px solid #000;padding:8px 10px;border-radius:0;background:#fff}
+#login .btn{margin-top:18px;width:100%;padding:12px}
+.err{color:#b00020;font-weight:700;min-height:1.4em;margin:10px 0 0}
+dialog{border:2px solid #000;padding:20px;width:min(520px,94vw);border-radius:0}dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dialog .foot{display:flex;gap:10px;margin-top:18px}dialog .foot .del{margin-right:auto}
+.hide{display:none!important}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.col{border-right:0;border-bottom:2px solid #000;min-height:0}.col:last-child{border-bottom:0}.bar>*{padding:12px 14px}.tools .btn{margin-left:0}}
+</style>
+
+<div class=page>
+ <div class=bar><a href=/>← Taghkanic</a><span id=who></span><button id=out class=hide>Sign out</button></div>
+ <h1>Board</h1>
+
+ <form id=login class=hide autocomplete=on>
+  <label for=em>Email</label><input id=em type=email autocomplete=username required>
+  <label for=pw>Password</label><input id=pw type=password autocomplete=current-password required>
+  <div id=newpw class=hide><label for=pw2>Choose a new password (10+ characters, with a number)</label><input id=pw2 type=password autocomplete=new-password minlength=10></div>
+  <button class=btn id=go>Sign in</button>
+  <p class=err id=lerr></p>
+ </form>
+
+ <div id=app class=hide>
+  <div class=tools>
+   <label for=fs>Song</label><select id=fs></select>
+   <label for=fa>Album</label><select id=fa></select>
+   <label for=fw>Person</label><select id=fw></select>
+   <button class=btn id=add>+ Add task</button>
+  </div>
+  <div class=cols id=cols></div>
+ </div>
+</div>
+
+<dialog id=dlg><form method=dialog id=f>
+ <label for=t>Task</label><input id=t maxlength=140 required>
+ <div class=row><div><label for=s>Song</label><input id=s maxlength=80 list=songs></div><div><label for=a>Album</label><input id=a maxlength=80 list=albums></div></div>
+ <div class=row><div><label for=as>Assigned to</label><input id=as maxlength=80 list=people></div><div><label for=pr>Priority</label><select id=pr><option value=high>High<option value=med selected>Medium<option value=low>Low</select></div></div>
+ <label for=st>Status</label><select id=st><option value=todo>To do<option value=doing>Doing<option value=done>Done</select>
+ <label for=n>Notes</label><textarea id=n rows=4 maxlength=2000></textarea>
+ <datalist id=songs></datalist><datalist id=albums></datalist><datalist id=people></datalist>
+ <div class=foot><button type=button class="btn ghost del hide" id=del>Delete</button><button type=button class="btn ghost" id=cancel>Cancel</button><button class=btn id=save value=save>Save</button></div>
+ <p class=err id=derr></p>
+</form></dialog>
+
+<script>
+// Filled in after the backend is deployed. Leave API_URL empty to try the board
+// with fake data kept in this browser only (nothing is sent anywhere).
+const CONFIG={API_URL:"",REGION:"us-east-1",CLIENT_ID:""};
+
+const $=id=>document.getElementById(id);
+const COLS=[["todo","To do"],["doing","Doing"],["done","Done"]];
+const PRI={high:0,med:1,low:2},PRIN={high:"High",med:"Med",low:"Low"};
+let cards=[],me="",editing=null;
+const mock=!CONFIG.API_URL;
+
+/* ---------- auth (Cognito, direct HTTPS; no library) ---------- */
+const store={get:k=>localStorage.getItem("tb_"+k),set:(k,v)=>localStorage.setItem("tb_"+k,v),del:k=>localStorage.removeItem("tb_"+k)};
+async function idp(target,body){
+ const r=await fetch("https://cognito-idp."+CONFIG.REGION+".amazonaws.com/",{method:"POST",headers:{"content-type":"application/x-amz-json-1.1","x-amz-target":"AWSCognitoIdentityProviderService."+target},body:JSON.stringify(body)});
+ const j=await r.json();if(!r.ok)throw new Error(j.message||j.__type||"Sign-in failed");return j;
+}
+function keep(res,email){
+ const a=res.AuthenticationResult;store.set("id",a.IdToken);store.set("exp",Date.now()+(a.ExpiresIn-60)*1000);
+ if(a.RefreshToken)store.set("rt",a.RefreshToken);if(email)store.set("email",email);
+}
+async function token(){
+ if(store.get("id")&&Date.now()<+store.get("exp"))return store.get("id");
+ if(!store.get("rt"))throw new Error("signed out");
+ const r=await idp("InitiateAuth",{AuthFlow:"REFRESH_TOKEN_AUTH",ClientId:CONFIG.CLIENT_ID,AuthParameters:{REFRESH_TOKEN:store.get("rt")}});
+ keep(r);return store.get("id");
+}
+let challenge=null;
+$("login").onsubmit=async e=>{
+ e.preventDefault();$("lerr").textContent="";$("go").disabled=true;
+ try{
+  const email=$("em").value.trim();let r;
+  if(challenge){
+   r=await idp("RespondToAuthChallenge",{ClientId:CONFIG.CLIENT_ID,ChallengeName:"NEW_PASSWORD_REQUIRED",Session:challenge,ChallengeResponses:{USERNAME:email,NEW_PASSWORD:$("pw2").value}});
+  }else{
+   r=await idp("InitiateAuth",{AuthFlow:"USER_PASSWORD_AUTH",ClientId:CONFIG.CLIENT_ID,AuthParameters:{USERNAME:email,PASSWORD:$("pw").value}});
+  }
+  if(r.ChallengeName==="NEW_PASSWORD_REQUIRED"){challenge=r.Session;$("newpw").classList.remove("hide");$("pw2").required=true;$("lerr").textContent="First time here: choose a new password.";return}
+  if(r.ChallengeName)throw new Error("Unsupported sign-in step: "+r.ChallengeName);
+  challenge=null;keep(r,email);start();
+ }catch(x){$("lerr").textContent=x.message}finally{$("go").disabled=false}
+};
+$("out").onclick=()=>{["id","exp","rt","email"].forEach(store.del);location.reload()};
+
+/* ---------- data ---------- */
+async function api(method,path,body){
+ if(mock){
+  let c=JSON.parse(localStorage.getItem("tb_mock")||"[]");const now=Math.floor(Date.now()/1000);
+  const save=()=>localStorage.setItem("tb_mock",JSON.stringify(c));
+  if(method==="GET")return{cards:c};
+  if(method==="POST"){const n={status:"todo",priority:"med",song:"",album:"",assignee:"",notes:"",...body,id:Math.random().toString(36).slice(2,14),created_at:now,updated_at:now,updated_by:me};c.push(n);save();return n}
+  const id=path.split("/")[2],i=c.findIndex(x=>x.id===id);
+  if(method==="PUT"){Object.assign(c[i],body,{updated_at:now,updated_by:me});save();return c[i]}
+  if(method==="DELETE"){c.splice(i,1);save();return{}}
+ }
+ const r=await fetch(CONFIG.API_URL+path,{method,headers:{authorization:await token(),"content-type":"application/json"},body:body?JSON.stringify(body):undefined});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401){["id","exp","rt"].forEach(store.del);location.reload();throw new Error("signed out")}
+ if(!r.ok)throw new Error(j.error||j.message||"Request failed");return j;
+}
+async function load(){cards=(await api("GET","/cards")).cards;render()}
+
+/* ---------- render ---------- */
+function uniq(k){return[...new Set(cards.map(c=>c[k]).filter(Boolean))].sort((a,b)=>a.localeCompare(b))}
+function fill(sel,vals,label){const cur=sel.value;sel.replaceChildren(new Option(label,""),...vals.map(v=>new Option(v,v)));sel.value=vals.includes(cur)?cur:""}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function render(){
+ fill($("fs"),uniq("song"),"All songs");fill($("fa"),uniq("album"),"All albums");fill($("fw"),uniq("assignee"),"Everyone");
+ for(const [id,k] of [["songs","song"],["albums","album"],["people","assignee"]])$(id).replaceChildren(...uniq(k).map(v=>new Option(v)));
+ const fs=$("fs").value,fa=$("fa").value,fw=$("fw").value;
+ const shown=cards.filter(c=>(!fs||c.song===fs)&&(!fa||c.album===fa)&&(!fw||c.assignee===fw));
+ $("cols").replaceChildren(...COLS.map(([st,name],ci)=>{
+  const col=el("div","col"),list=shown.filter(c=>c.status===st).sort((a,b)=>PRI[a.priority]-PRI[b.priority]||a.created_at-b.created_at);
+  const h=el("h2");h.append(el("span",null,name),el("span",null,list.length));col.append(h);
+  if(!list.length)col.append(el("div","empty","Nothing here."));
+  for(const c of list)col.append(card(c,ci));
+  col.ondragover=e=>{e.preventDefault();col.classList.add("over")};
+  col.ondragleave=()=>col.classList.remove("over");
+  col.ondrop=e=>{e.preventDefault();col.classList.remove("over");const id=e.dataTransfer.getData("text/plain");if(id)move(id,st)};
+  return col;
+ }));
+}
+function card(c,ci){
+ const d=el("div","card");d.draggable=true;d.append(el("b",null,c.title));
+ const m=el("div","meta");m.append(el("span","tag "+c.priority,PRIN[c.priority]));
+ if(c.song)m.append(el("span","tag","♪ "+c.song));if(c.album)m.append(el("span","tag","◉ "+c.album));if(c.assignee)m.append(el("span","tag","@ "+c.assignee));
+ d.append(m);if(c.notes)d.append(el("p","note",c.notes));
+ const a=el("div","acts"),b=(t,f)=>{const x=el("button",null,t);x.type="button";x.onclick=f;a.append(x)};
+ if(ci>0)b("←",()=>move(c.id,COLS[ci-1][0]));if(ci<2)b("→",()=>move(c.id,COLS[ci+1][0]));b("Edit",()=>open(c));
+ d.append(a);
+ d.ondragstart=e=>{e.dataTransfer.setData("text/plain",c.id);d.classList.add("drag")};d.ondragend=()=>d.classList.remove("drag");
+ return d;
+}
+async function move(id,status){
+ const c=cards.find(x=>x.id===id);if(!c||c.status===status)return;
+ const old=c.status;c.status=status;render();
+ try{Object.assign(c,await api("PUT","/cards/"+id,{status}));render()}catch(x){c.status=old;render();alert(x.message)}
+}
+
+/* ---------- add / edit ---------- */
+function open(c){
+ editing=c||null;$("derr").textContent="";
+ $("t").value=c?c.title:"";$("s").value=c?c.song:$("fs").value;$("a").value=c?c.album:$("fa").value;$("as").value=c?c.assignee:"";
+ $("pr").value=c?c.priority:"med";$("st").value=c?c.status:"todo";$("n").value=c?c.notes:"";
+ $("del").classList.toggle("hide",!c);$("dlg").showModal();$("t").focus();
+}
+$("add").onclick=()=>open(null);$("cancel").onclick=()=>$("dlg").close();
+$("f").onsubmit=async e=>{
+ e.preventDefault();
+ const body={title:$("t").value,song:$("s").value,album:$("a").value,assignee:$("as").value,priority:$("pr").value,status:$("st").value,notes:$("n").value};
+ try{
+  if(editing)Object.assign(editing,await api("PUT","/cards/"+editing.id,body));else cards.push(await api("POST","/cards",body));
+  $("dlg").close();render();
+ }catch(x){$("derr").textContent=x.message}
+};
+$("del").onclick=async()=>{
+ if(!confirm("Delete this task?"))return;
+ try{await api("DELETE","/cards/"+editing.id);cards=cards.filter(c=>c!==editing);$("dlg").close();render()}catch(x){$("derr").textContent=x.message}
+};
+for(const id of ["fs","fa","fw"])$(id).onchange=render;
+
+/* ---------- start ---------- */
+function start(){
+ me=mock?"you (demo)":store.get("email")||"";
+ $("who").textContent=mock?"Demo mode · saved in this browser only":me;
+ $("login").classList.add("hide");$("app").classList.remove("hide");$("out").classList.toggle("hide",mock);
+ load().catch(x=>alert(x.message));
+}
+if(mock||store.get("rt"))start();else $("login").classList.remove("hide");
+</script>
