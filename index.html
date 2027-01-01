@@ -4,7 +4,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;padding:clamp(20px,6vw,96px);background:#fff;color:#000;font:15px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif}
 a{color:inherit}
-.page{border:2px solid #000;max-width:1280px;margin:0 auto}.top{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #000;text-transform:uppercase;font-weight:700;font-size:13px;letter-spacing:.04em}
+.page{border:2px solid #000;max-width:1280px;margin:0 auto}.top.b{grid-template-columns:repeat(5,1fr)}.top{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #000;text-transform:uppercase;font-weight:700;font-size:13px;letter-spacing:.04em}
 .top a{padding:14px 24px;border-right:2px solid #000;text-decoration:none}.top a:last-child{border-right:0}.top a:hover{background:#000;color:#fff}
 h1{font:900 min(14.4vw,208px)/.82 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;text-transform:uppercase;margin:0;padding:28px 24px 14px;border-bottom:2px solid #000;white-space:nowrap;overflow:hidden}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr}
@@ -20,7 +20,7 @@ footer{padding:16px 24px;text-transform:none;font-size:12px;font-weight:700;disp
 @media(max-width:760px){
 iframe.bc:not(.bc1):not(.bc2){height:520px !important}iframe.bc2{height:252px !important}iframe.bc1{height:132px !important}
 body{padding:14px}
-.top{grid-template-columns:1fr 1fr}.top a{padding:13px 16px;border-bottom:2px solid #000}.top a:nth-child(2n){border-right:0}.top a:nth-child(n+3){border-bottom:0}.live{padding:16px}.soon{font-size:24px}.show{grid-template-columns:1fr;gap:2px}
+.top{grid-template-columns:1fr 1fr}.top a{padding:13px 16px;border-bottom:2px solid #000}.top a:nth-child(2n){border-right:0}.top a:nth-child(n+3){border-bottom:0}.top.b{grid-template-columns:1fr 1fr}.top.b a:nth-child(n+3){border-bottom:2px solid #000}.top.b a:nth-child(5){grid-column:1/-1;border-right:0;border-bottom:0}.live{padding:16px}.soon{font-size:24px}.show{grid-template-columns:1fr;gap:2px}
 h1{font-size:13.6vw;padding:16px 14px 10px;letter-spacing:-.045em}
 .grid{grid-template-columns:1fr 1fr}
 .grid .cell{min-height:0}
@@ -34,7 +34,7 @@ footer{flex-direction:column;gap:2px;padding:14px 16px}
 }
 .hid{display:flex;justify-content:center;gap:22px;margin:56px auto 0;font-size:12px;opacity:.16}.hid:hover{opacity:.5}.hid a{color:#000;text-decoration:none}
 </style>
-<div class=page><nav class=top><a href=#listen>Listen</a><a href=#live>Live</a><a href=#projects>Projects</a><a href="https://instagram.com/taghkanicmusic" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav>
+<div class=page><nav class=top><a href=#listen>Listen</a><a href=#live>Live</a><a href=#projects>Projects</a><a id=bl href=/board/ hidden>Board</a><a href="https://instagram.com/taghkanicmusic" target="_blank" rel="noopener noreferrer">Instagram ↗</a></nav>
 <h1>Taghkanic</h1>
 <div class=grid>
 <div class="cell logo"><img src=assets/img/logo.png alt=""></div>
@@ -55,4 +55,5 @@ footer{flex-direction:column;gap:2px;padding:14px 16px}
 <div class="cell list" style="min-height:0"><span class=lab>Elsewhere</span><a href="https://soundcloud.com/taghkanicmusic" target="_blank" rel="noopener noreferrer">SoundCloud</a><a href="https://instagram.com/taghkanicmusic" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 <div class="cell list" id=projects style="min-height:0"><span class=lab>Other projects</span><a href="https://www.instagram.com/freshcutsband/" target="_blank" rel="noopener noreferrer">Fresh Cuts</a><a href="https://meanjeanoaks.bandcamp.com/" target="_blank" rel="noopener noreferrer">The Mean Jean Oaks</a><a href="https://pilotsuits.bandcamp.com/" target="_blank" rel="noopener noreferrer">PilotSuits.</a></div></div>
 <footer><span>/təˈkɑːnᵻk/</span><span>Brooklyn, NY</span><span>Jaja Jr. jr. Records</span></footer></div>
-<div class=hid><a href=/album-2/>album-2</a><a href=/board/>board</a></div>
+<div class=hid><a href=/album-2/>album-2</a></div>
+<script>try{if(localStorage.getItem("tb_rt")){document.getElementById("bl").hidden=false;document.querySelector("nav.top").classList.add("b")}}catch(e){}</script>
